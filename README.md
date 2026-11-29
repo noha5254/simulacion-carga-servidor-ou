@@ -32,11 +32,14 @@ $$dX_t = \theta (\mu - X_t)\,dt + \sigma\,dW_t$$
 
 Donde cada parámetro tiene una interpretación física y operativa directa dentro del servidor:
 
-## Estructura del Repositorio
-
-Proyecto-Final/
-├── README.md
-└── Simulación_de_la_Carga_de_un_Servidor_Web.ipynb
+| Parámetro / Variable | Interpretación en el Servidor Web | Dominio |
+| :--- | :--- | :--- |
+| $X_t$ | Nivel instantáneo de carga del servidor en el tiempo $t$ (porcentaje de utilización o carga normalizada). | $X_t \in \mathbb{R}$ |
+| $X_0$ | Carga inicial del servidor al comenzar la ventana de observación ($t = 0$). | $X_0 \ge 0$ |
+| $\mu$ | **Carga media de equilibrio:** nivel nominal de operación al que tiende el servidor en condiciones normales. | $\mu > 0$ |
+| $\theta$ | **Tasa de reversión a la media:** velocidad con la que el servidor absorbe picos de demanda, libera hilos y retorna al equilibrio $\mu$. | $\theta > 0$ |
+| $\sigma$ | **Volatilidad del tráfico:** intensidad del ruido aleatorio generado por la llegada impredecible de peticiones HTTP y ráfagas de usuarios. | $\sigma > 0$ |
+| $W_t$ | **Proceso de Wiener** (Movimiento Browniano estándar) con incrementos independientes $dW_t \sim \mathcal{N}(0, dt)$. | $t \ge 0$ |
 
 ### 2. Propiedades Analíticas y Estado Estacionario
 A partir de la solución exacta de la EDE mediante el lema de Itô, se obtienen los momentos teóricos que permiten validar las simulaciones:
@@ -84,15 +87,12 @@ El desarrollo del proyecto se estructuró en cinco etapas principales:
 
 ---
 
-## 📂 Estructura del Repositorio
+## Estructura del Repositorio
 
 ```text
-Proyecto-Estocasticos/
-├── notebooks/
-│   ├── Simulación de la Carga de un Servidor Web.ipynb   # Cuaderno principal con desarrollo y análisis
-│   └── simulacion_carga_servidor_ou.ipynb               # Implementación modular del proceso Ornstein-Uhlenbeck
-├── requirements.txt                                     # Dependencias de Python para ejecución local
-└── README.md                                            # Documentación general del proyecto
+Proyecto-Final/
+├── README.md
+└── Simulación_de_la_Carga_de_un_Servidor_Web.ipynb                                       # Documentación general del proyecto
 ```
 
 ---
